@@ -9,7 +9,8 @@
     <meta name="description" content="{{ $desc }}" />
     <meta name="author" content="{{ site.Params.author }}" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#682412" />
+    <meta name="theme-color" content="#682412" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e1715" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="{{ .Permalink }}" />
 
     <!-- Favicon -->
@@ -32,7 +33,51 @@
     <meta name="twitter:image" content="{{ $image }}" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var storageKey = "portfolio-theme";
+        var themeColors = document.querySelectorAll('meta[name="theme-color"]');
+
+        function applyTheme(theme) {
+          if (theme === "system") delete root.dataset.theme;
+          else root.dataset.theme = theme;
+
+          ["light", "dark"].forEach(function (scheme, index) {
+            themeColors[index].media = theme === "system"
+              ? "(prefers-color-scheme: " + scheme + ")"
+              : theme === scheme ? "all" : "not all";
+          });
+        }
+
+        root.classList.add("js");
+        var theme = "system";
+        try {
+          var savedTheme = localStorage.getItem(storageKey);
+          if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+        } catch (_) {
+          // System theme remains available when storage is blocked.
+        }
+        applyTheme(theme);
+
+        document.addEventListener("DOMContentLoaded", function () {
+          var select = document.getElementById("site-theme");
+          if (!select) return;
+          select.value = theme;
+          select.addEventListener("change", function () {
+            theme = select.value;
+            applyTheme(theme);
+            try {
+              if (theme === "system") localStorage.removeItem(storageKey);
+              else localStorage.setItem(storageKey, theme);
+            } catch (_) {
+              // The selected theme still applies to this page.
+            }
+          });
+          select.closest(".theme-control").hidden = false;
+        });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

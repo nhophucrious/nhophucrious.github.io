@@ -3,10 +3,6 @@
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
     <a class="nav-brand" href="{{ if .IsHome }}#top{{ else }}/{{ end }}">Toby<span class="nav-brand-dot">.</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
-    </button>
     <ul class="nav-links" id="nav-menu">
       <li><a href="{{ $p }}#about">About</a></li>
       <li><a href="{{ $p }}#technical-skills">Skills</a></li>
@@ -15,5 +11,21 @@
       <li><a href="/blogs/"{{ if eq .Section "blogs" }} class="active" aria-current="page"{{ end }}>Blog</a></li>
       <li><a href="{{ $p }}#contact">Contact</a></li>
     </ul>
+    <div class="nav-actions">
+      <div class="theme-control" hidden>
+        <label for="site-theme">Theme</label>
+        <span class="theme-select">
+          <select id="site-theme" autocomplete="off">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
   </nav>
 </header>

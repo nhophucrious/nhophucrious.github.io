@@ -21,7 +21,7 @@
 }
 
 @media (max-width: 700px) {
-    .nav-toggle {
+    .js .nav-toggle {
         display: block;
     }
 
@@ -35,7 +35,7 @@
         padding: 0.5rem 1.25rem 1rem;
         background: var(--bg);
         border-bottom: 1px solid var(--line);
-        box-shadow: 0 16px 24px -20px rgba(43, 24, 16, 0.5);
+        box-shadow: 0 16px 24px -20px var(--shadow-ink);
         opacity: 0;
         visibility: hidden;
         transform: translateY(-8px);
@@ -59,6 +59,26 @@
         right: auto;
         width: 2rem;
         bottom: 0.45rem;
+    }
+
+    html:not(.js) .nav-links {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        column-gap: 0.65rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    html:not(.js) .nav-links a {
+        padding-block: 0;
+        font-size: var(--text-sm);
     }
 
     .skill-group {
