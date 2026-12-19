@@ -1,6 +1,6 @@
 +++
 date = '2026-12-19T00:00:00+07:00'
-draft = true
+draft = false
 title = 'A Little Less Bright: Dark Mode Is Here'
 summary = 'The site gets a darker palette, a theme selector, and one less reason to squint at it after sunset.'
 +++
