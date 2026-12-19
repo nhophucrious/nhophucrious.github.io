@@ -17,7 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (toggle && menu) {
     toggle.addEventListener("click", function (event) {
       event.stopPropagation();
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      setMenu(open);
+      if (open && event.detail === 0) menu.querySelector("a").focus();
     });
     menu.addEventListener("click", function (event) {
       if (event.target.closest("a")) setMenu(false);
@@ -26,7 +28,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!event.target.closest(".site-header")) setMenu(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setMenu(false);
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 
@@ -35,6 +40,42 @@ document.addEventListener("DOMContentLoaded", function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+
+  // Image comparisons: native range input for keyboard use, plus direct dragging.
+  document.querySelectorAll("[data-image-compare]").forEach(function (figure) {
+    var range = figure.querySelector('input[type="range"]');
+    var stage = figure.querySelector(".image-compare-stage");
+
+    function showComparison() {
+      figure.style.setProperty("--compare-position", range.value + "%");
+      range.setAttribute("aria-valuetext", range.value + "% " + range.dataset.afterLabel);
+    }
+
+    function moveDivider(event) {
+      var bounds = stage.getBoundingClientRect();
+      if (!bounds.width) return;
+      range.value = Math.round(Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100)));
+      showComparison();
+    }
+
+    range.addEventListener("input", showComparison);
+    stage.addEventListener("pointerdown", function (event) {
+      if (!event.isPrimary || event.button !== 0) return;
+      stage.setPointerCapture(event.pointerId);
+      range.focus({ preventScroll: true });
+      moveDivider(event);
+    });
+    stage.addEventListener("pointermove", function (event) {
+      if (stage.hasPointerCapture(event.pointerId)) moveDivider(event);
+    });
+    stage.addEventListener("pointerup", function (event) {
+      if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+    });
+
+    showComparison();
+    figure.classList.add("is-ready");
+    figure.querySelector(".image-compare-controls").hidden = false;
+  });
 
   // Scroll-driven UI: header shadow, back-to-top, active section, read progress
   var sections = isHome ? Array.from(document.querySelectorAll("#top, .section[id]")) : [];

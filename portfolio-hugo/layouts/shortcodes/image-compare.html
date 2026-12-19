@@ -1,0 +1,34 @@
+{{- $after := .Page.Resources.GetMatch (.Get "after") -}}
+{{- if not $after -}}
+  {{- errorf "image-compare: after image %q not found in the page bundle at %s" (.Get "after") .Position -}}
+{{- else -}}
+  {{- $before := false -}}
+  {{- with .Get "before" -}}
+    {{- $before = $.Page.Resources.GetMatch . -}}
+  {{- end -}}
+  {{- $beforeLabel := .Get "beforeLabel" | default "Before" -}}
+  {{- $afterLabel := .Get "afterLabel" | default "After" -}}
+  {{- $id := printf "image-compare-%s-%d" .Page.File.UniqueID .Ordinal -}}
+  <figure class="image-compare"{{ if $before }} data-image-compare{{ end }}>
+    <div class="image-compare-stage">
+      {{ with $before }}
+      <div class="image-compare-before">
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Get "beforeAlt" | default $beforeLabel }}" loading="lazy" decoding="async" draggable="false" />
+        <span class="image-compare-label">{{ $beforeLabel }}</span>
+      </div>
+      {{ end }}
+      <div class="image-compare-after">
+        <img src="{{ $after.RelPermalink }}" width="{{ $after.Width }}" height="{{ $after.Height }}" alt="{{ .Get "afterAlt" | default $afterLabel }}" loading="lazy" decoding="async" draggable="false" />
+        <span class="image-compare-label">{{ $afterLabel }}</span>
+      </div>
+      {{ if $before }}<span class="image-compare-divider" aria-hidden="true"><span>↔</span></span>{{ end }}
+    </div>
+    {{ if $before }}
+    <div class="image-compare-controls" hidden>
+      <label for="{{ $id }}">Slide to compare {{ $beforeLabel }} and {{ $afterLabel }}</label>
+      <input id="{{ $id }}" type="range" min="0" max="100" value="50" aria-valuetext="50% {{ $afterLabel }}" data-after-label="{{ $afterLabel }}" />
+    </div>
+    {{ end }}
+    {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{- end -}}

@@ -181,6 +181,113 @@
     border-radius: var(--radius);
 }
 
+/* Image comparisons show both images until the slider is initialized. */
+.image-compare {
+    --compare-position: 50%;
+    margin: 1.5em 0;
+}
+
+.image-compare-stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.image-compare-before,
+.image-compare-after {
+    position: relative;
+}
+
+.prose .image-compare img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+
+.image-compare-label {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--ink);
+    font-size: var(--text-sm);
+}
+
+.image-compare.is-ready .image-compare-stage {
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.image-compare.is-ready .image-compare-after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+
+.image-compare.is-ready .image-compare-after img {
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+.image-compare.is-ready .image-compare-after .image-compare-label {
+    right: auto;
+    left: 0.75rem;
+}
+
+.image-compare-divider {
+    display: none;
+    position: absolute;
+    inset: 0 auto 0 var(--compare-position);
+    width: 2px;
+    background: var(--primary);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.image-compare.is-ready .image-compare-divider {
+    display: block;
+}
+
+.image-compare-divider span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--primary);
+    transform: translate(-50%, -50%);
+}
+
+.image-compare-controls {
+    margin-top: 0.75rem;
+}
+
+.image-compare-controls label,
+.image-compare figcaption {
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+}
+
+.image-compare-controls input {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    accent-color: var(--primary);
+    cursor: ew-resize;
+}
+
 .prose code {
     font-family: var(--font-mono);
     font-size: 0.9em;

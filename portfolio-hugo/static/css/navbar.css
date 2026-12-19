@@ -3,7 +3,7 @@
     top: 0;
     z-index: 1500;
     height: var(--header-h);
-    background: rgba(251, 247, 244, 0.85);
+    background: var(--header-bg);
     -webkit-backdrop-filter: saturate(160%) blur(12px);
     backdrop-filter: saturate(160%) blur(12px);
     border-bottom: 1px solid transparent;
@@ -12,7 +12,7 @@
 
 .site-header.is-scrolled {
     border-bottom-color: var(--line);
-    box-shadow: 0 6px 20px -16px rgba(43, 24, 16, 0.5);
+    box-shadow: 0 6px 20px -16px var(--shadow-ink);
 }
 
 .nav {
@@ -34,6 +34,48 @@
 
 .nav-brand-dot {
     color: var(--primary);
+}
+
+.nav-actions,
+.theme-control:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-control label {
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+}
+
+.theme-select {
+    position: relative;
+}
+
+.theme-select::after {
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+    content: "";
+}
+
+.theme-select select {
+    appearance: none;
+    min-height: 2.5rem;
+    padding: 0.25rem 1.75rem 0.25rem 0.65rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 .nav-links {
@@ -85,7 +127,7 @@
     width: 2.5rem;
     height: 2.5rem;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: var(--card);
     cursor: pointer;

@@ -1,19 +1,37 @@
 /* Design tokens, reset, typography and shared components (buttons, tags, icons). */
 :root {
-    /* Brand */
-    --primary: #682412;
-    --primary-strong: #4a1a0d;
-    --accent: #e8ac9b;
-    --accent-soft: rgba(232, 172, 155, 0.2);
+    color-scheme: light dark;
 
-    /* Warm neutrals */
-    --bg: #fbf7f4;
-    --surface: #f4ece7;
-    --card: #fffdfb;
-    --line: #e7dad2;
-    --ink: #2b1810;
-    --ink-muted: #6b5750;
-    --danger: #b3261e;
+    /* Light and dark palette */
+    --primary: light-dark(#682412, #ffc0aa);
+    --accent: light-dark(#e8ac9b, #de9983);
+    --accent-soft: light-dark(#e8ac9b33, #de998333);
+    --bg: light-dark(#fbf7f4, #1e1715);
+    --surface: light-dark(#f4ece7, #2b201c);
+    --card: light-dark(#fffdfb, #30231f);
+    --line: light-dark(#e7dad2, #5a423a);
+    --ink: light-dark(#2b1810, #f8eae4);
+    --ink-muted: light-dark(#6b5750, #cfb6ac);
+    --danger: light-dark(#b3261e, #ffa29a);
+    --control-border: light-dark(#9a7d72, #a4877c);
+    --selection-ink: #4a1a0d;
+    --filled-bg: light-dark(#682412, #ffc0aa);
+    --filled-hover: light-dark(#4a1a0d, #ffd7c8);
+    --filled-ink: light-dark(#fbf7f4, #3b1b13);
+    --footer-bg: light-dark(#682412, #49251c);
+    --footer-ink: light-dark(#fbf7f4, #f8eae4);
+    --footer-hover: #fbf7f426;
+    --header-bg: light-dark(#fbf7f4ed, #1e1715ed);
+    --shadow-ink: light-dark(#2b181080, #000000a6);
+    --shadow-brand: light-dark(#68241259, #000000a6);
+
+    /* Toolkit icons */
+    --brand-dart: light-dark(#0175c2, #64c4ff);
+    --brand-python: light-dark(#3776ab, #99cfff);
+    --brand-flutter: light-dark(#02569b, #66d0ff);
+    --brand-firebase: light-dark(#bd4805, #ffac62);
+    --brand-github: light-dark(#24292f, #f8eae4);
+    --brand-sentry: light-dark(#362d59, #d8baff);
 
     /* Type */
     --font-sans: "Jost", system-ui, sans-serif;
@@ -30,13 +48,16 @@
     --radius-sm: 10px;
     --space-section: clamp(4rem, 9vw, 7rem);
     --header-h: 4rem;
-    --shadow-hover: 0 12px 28px -14px rgba(104, 36, 18, 0.35);
+    --shadow-hover: 0 12px 28px -14px var(--shadow-brand);
 
     /* Motion */
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --t-fast: 150ms;
     --t-base: 250ms;
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *,
 *::before,
@@ -82,7 +103,7 @@ a {
 
 ::selection {
     background: var(--accent);
-    color: var(--primary-strong);
+    color: var(--selection-ink);
 }
 
 :focus-visible {
@@ -97,8 +118,8 @@ a {
     top: -4rem;
     z-index: 3000;
     padding: 0.5rem 1rem;
-    background: var(--primary);
-    color: var(--bg);
+    background: var(--filled-bg);
+    color: var(--filled-ink);
     border-radius: var(--radius-sm);
     transition: top var(--t-fast) var(--ease);
 }
@@ -169,10 +190,10 @@ a {
     justify-content: center;
     gap: 0.55rem;
     padding: 0.8rem 1.4rem;
-    border: 1.5px solid var(--primary);
+    border: 1.5px solid var(--filled-bg);
     border-radius: var(--radius-sm);
-    background: var(--primary);
-    color: var(--bg);
+    background: var(--filled-bg);
+    color: var(--filled-ink);
     font: 600 0.95rem / 1 var(--font-sans);
     text-decoration: none;
     cursor: pointer;
@@ -181,8 +202,8 @@ a {
 }
 
 .btn:hover {
-    background: var(--primary-strong);
-    border-color: var(--primary-strong);
+    background: var(--filled-hover);
+    border-color: var(--filled-hover);
 }
 
 .btn:active {
@@ -195,9 +216,9 @@ a {
 }
 
 .btn-ghost:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--bg);
+    background: var(--filled-bg);
+    border-color: var(--filled-bg);
+    color: var(--filled-ink);
 }
 
 .btn:disabled {
